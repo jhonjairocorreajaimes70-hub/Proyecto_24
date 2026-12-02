@@ -1,0 +1,252 @@
+:root {
+    --verde: #1f9d6b;
+    --verde-oscuro: #14704c;
+    --verde-suave: #e6f6ef;
+    --borde: #e2e8e5;
+    --texto: #1f2430;
+    --gris: #6c757d;
+}
+
+body {
+    background-color: #f3f7f5;
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+img {
+    max-width: 100%;
+}
+
+.texto-suave {
+    color: var(--gris);
+}
+
+/* Encabezado verde */
+.encabezado {
+    background: linear-gradient(120deg, var(--verde-oscuro), var(--verde));
+    color: #ffffff;
+    padding: 1.5rem 0;
+}
+
+.encabezado-titulo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0 0 0.25rem;
+}
+
+.encabezado-sub {
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+.contenedor {
+    max-width: 760px;
+}
+
+.tarjeta {
+    background-color: #ffffff;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+.insignia-prueba {
+    background-color: #fff3cd;
+    color: #8a5a00;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+}
+
+/* Barra de historias con scroll horizontal */
+.barra-historias {
+    display: flex;
+    gap: 0.9rem;
+    overflow-x: auto;
+    padding: 0.4rem 0.2rem 0.6rem;
+    scrollbar-width: thin;
+}
+
+.historia-agregar,
+.historia-item {
+    flex: 0 0 auto;
+    width: 76px;
+    background: none;
+    border: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+}
+
+.historia-hora {
+    font-size: 0.7rem;
+    color: var(--gris);
+    white-space: nowrap;
+}
+
+/* Botón + */
+.agregar-circulo {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 2px dashed var(--verde);
+    color: var(--verde);
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s;
+}
+
+.historia-agregar:hover .agregar-circulo {
+    background-color: var(--verde-suave);
+}
+
+.historia-agregar:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* Círculo de cada historia: aro de colores si no la has visto, gris si ya la viste */
+.anillo {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, #1f9d6b, #f2b705, #e8553d);
+    display: block;
+}
+
+.historia-item.vista .anillo {
+    background: #ced4da;
+}
+
+.anillo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    display: block;
+}
+
+/* Visor a pantalla completa */
+body.visor-abierto {
+    overflow: hidden;
+}
+
+.visor {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.92);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.visor-caja {
+    position: relative;
+    width: min(100vw, calc(100vh * 9 / 16));
+    height: min(100vh, calc(100vw * 16 / 9));
+    max-height: 100dvh;
+    background-color: #000000;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.visor-imagen {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Barritas de progreso, una por historia */
+.visor-progreso {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    gap: 4px;
+    z-index: 3;
+}
+
+.segmento {
+    flex: 1;
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.35);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.segmento.lleno::after,
+.segmento.activo::after {
+    content: "";
+    display: block;
+    height: 100%;
+    background-color: #ffffff;
+}
+
+.segmento.activo::after {
+    width: 0;
+    animation-name: llenar;
+    animation-duration: var(--duracion, 5s);
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+@keyframes llenar {
+    to { width: 100%; }
+}
+
+.visor-cabecera {
+    position: absolute;
+    top: 18px;
+    left: 8px;
+    right: 8px;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.visor-info {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.visor-boton {
+    background: rgba(0, 0, 0, 0.35);
+    border: none;
+    color: #ffffff;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+}
+
+.visor-boton:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.visor-pie {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #ffffff;
+    font-size: 0.78rem;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    z-index: 3;
+}
